@@ -3,6 +3,8 @@ const { randomBytes, scrypt } = require("node:crypto");
 const { promisify } = require("node:util");
 const express = require("express");
 const { MongoClient } = require("mongodb");
+const https = require("node:https");
+const fs = require("node:fs");
 
 const app = express();
 const hashPassword = promisify(scrypt);
@@ -176,14 +178,23 @@ async function start() {
         });
 
         const port = Number(process.env.PORT || 3005);
-        const server = app.listen(port, "127.0.0.1", () => {
-            console.log(`Team 5 app running at http://127.0.0.1:${port}`);
+
+        const server = https.createServer({
+            key: fs.readFileSync("/data/ist256.key"),
+            cert: fs.readFileSync("/data/ist256.cert")
+        }, app);
+
+        await new Promise((resolve, reject) => {
+            server.once("error", reject);
+            server.listen(port, "0.0.0.0", () => {
+                server.removeListener("error", reject);
+                resolve();
+            });
         });
-        server.on("error", async (error) => {
-            console.error("Could not start the website:", error.message);
-            await client.close();
-            process.exitCode = 1;
+
+        console.log(`Team 5 app running at https://ist256.up.ist.psu.edu:${port}`);
         });
+
     } catch (error) {
         await client.close();
         throw error;
