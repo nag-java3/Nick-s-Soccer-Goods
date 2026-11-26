@@ -1,0 +1,17 @@
+{
+  "name": "nicks-soccer-goods",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "mongodb": "^6.0.0"
+  }
+}
