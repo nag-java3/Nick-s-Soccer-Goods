@@ -180,8 +180,8 @@ async function start() {
                 const port = Number(process.env.PORT || 3005);
 
                 const server = https.createServer({
-                    key: fs.readFileSync("/data/ist256.key"),
-                    cert: fs.readFileSync("/data/ist256.cert")
+                    key: fs.readFileSync("/data/ist256-fa26.key"),
+                    cert: fs.readFileSync("/data/ist256-fa26.cert")
                 }, app);
 
                 await new Promise((resolve, reject) => {
