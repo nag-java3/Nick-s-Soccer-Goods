@@ -32,7 +32,7 @@ async function start() {
         await client.connect();
 
         const db = client.db("team5DB");
-        const products = db.collection("products");
+        const products = db.collection("soccerProducts");
         const shipments = db.collection("shipments");
         const shoppers = db.collection("shoppers");
 
