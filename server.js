@@ -177,35 +177,30 @@ async function start() {
             return res.status(500).json({ error: "The server could not complete the request." });
         });
 
-        const port = Number(process.env.PORT || 3005);
+                const port = Number(process.env.PORT || 3005);
 
-        const server = https.createServer({
-            key: fs.readFileSync("/data/ist256.key"),
-            cert: fs.readFileSync("/data/ist256.cert")
-        }, app);
+                const server = https.createServer({
+                    key: fs.readFileSync("/data/ist256.key"),
+                    cert: fs.readFileSync("/data/ist256.cert")
+                }, app);
 
-        await new Promise((resolve, reject) => {
-            server.once("error", reject);
-            server.listen(port, "0.0.0.0", () => {
-                server.removeListener("error", reject);
-                resolve();
-            });
+                await new Promise((resolve, reject) => {
+                    server.once("error", reject);
+                    server.listen(port, "0.0.0.0", resolve);
+                });
+
+                console.log(`Team 5 app running at https://ist256.up.ist.psu.edu:${port}`);
+            } catch (error) {
+                await client.close();
+                throw error;
+            }
+        }
+
+        function text(value) {
+            return typeof value === "string" ? value.trim() : "";
+        }
+
+        start().catch((error) => {
+            console.error("Startup failed:", error.message);
+            process.exitCode = 1;
         });
-
-        console.log(`Team 5 app running at https://ist256.up.ist.psu.edu:${port}`);
-        });
-
-    } catch (error) {
-        await client.close();
-        throw error;
-    }
-}
-
-function text(value) {
-    return typeof value === "string" ? value.trim() : "";
-}
-
-start().catch((error) => {
-    console.error("Startup failed:", error.message);
-    process.exitCode = 1;
-});
