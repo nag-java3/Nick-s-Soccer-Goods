@@ -109,6 +109,21 @@ async function start() {
             return res.status(result.upsertedCount ? 201 : 200).json(product);
         });
 
+        app.delete("/api/products", async (req, res) => {
+            const { id } = req.query;
+
+            if (typeof id !== "string" || !id.trim()) {
+                return res.status(400).json({ error: "Enter a product ID." });
+            }
+
+            const result = await products.deleteOne({ productId: id.trim() });
+            if (result.deletedCount === 0) {
+                return res.status(404).json({ error: "No product found with that ID." });
+            }
+
+            return res.json({ message: "Product deleted successfully." });
+        });
+
         app.post("/api/shipping", async (req, res) => {
             const data = req.body ?? {};
             const shipment = {

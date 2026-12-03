@@ -296,6 +296,11 @@
                     disabled>
                 Update Product
             </button>
+
+            <button type="button" id="deleteButton" class="btn btn-outline-danger mt-2">
+                Delete Product
+            </button>
+
         </div>
 
         <div id="updateMessage"
@@ -692,6 +697,41 @@
                 "success"
             );
         });
+
+        $("#deleteButton").on("click", async function () {
+    const id = currentProductId;
+
+    if (id === null) {
+        showMessage("#updateMessage", "Search for a product first.", "danger");
+        return;
+    }
+
+    if (!window.confirm(`Delete product ${id}?`)) {
+        return;
+    }
+
+    const $button = $(this).prop("disabled", true);
+
+    try {
+        const result = await productRequest("DELETE", id);
+
+        if (currentProductId === id) {
+            currentProductId = null;
+            $("#updateButton").prop("disabled", true);
+            $("#searchProductId").val("");
+            $("#productForm")[0].reset();
+            $("#formMessage, #searchMessage").text("");
+            $("#jsonOutput").text("No product selected yet.");
+        }
+
+        showMessage("#updateMessage", result.message, "success");
+        await refreshProductTable();
+    } catch (request) {
+        showRequestError("#updateMessage", request);
+    } finally {
+        $button.prop("disabled", false);
+    }
+});
 
         // Load products from the database.
         refreshProductTable();
